@@ -93,6 +93,10 @@ violet = [0.93,0.51,0.93];
 pink = [1,0.75,0.8];
 lavender = [0.9,0.9,0.98];
 
+__luminance pat = mono $ pat*:[0.2125, 0.7154, 0.0721];
+__luma_a threshold tolerance pat = smoothstep [threshold-:(tolerance+0.0000001), threshold+:(tolerance+0.0000001)] $ __luminance pat;
+luma threshold tolerance pat = pat*(__luma_a threshold tolerance pat)++(__luma_a threshold tolerance pat);
+
 mirrorx pos l = setfx $ (abs $ (fx-pos+l)%(2*l)-l) + pos;
 mirrory pos l = setfy $ (abs $ (fy-pos+l)%(2*l)-l) + pos;
 mirrorxy pos l = setfxy $ (abs $ (fxy-:pos+:l)%:(2*l)-:l) +: pos;
@@ -110,7 +114,7 @@ inv x = 1-x;
 setfr r = setfxy $ rtxy [r,ft];
 mirrorr r = setfr $ r-(abs (r-(fr % (2*r))));
 
-ontop a b = a*:(mono a>0)+:b*:(mono a<=0);
+ontop a b = a+:b*:(mono a<=0);
 
 __gradx speed = unipolar fx + saw speed;
 __gradi speed = 1 - (abs $ (__gradx speed -2 * (floor $ __gradx speed/2)) -1);
