@@ -32,6 +32,6 @@ hblend amount p1 p2 = p1*:(1-:amount)+:p2*:amount;
 
 __luminance pat = mono $ pat*:[0.2125, 0.7154, 0.0721];
 __lumap_a threshold tolerance pat = smoothstepp [threshold-:(tolerance+0.0000001), threshold+:(tolerance+0.0000001)] $ __luminance pat;
-lumap threshold tolerance pat = pat*:(__luma_a threshold tolerance pat)++(__luma_a threshold tolerance pat);
+lumap threshold tolerance pat = pat*:(__lumap_a threshold tolerance pat)++(__lumap_a threshold tolerance pat);
 __luma_a threshold tolerance pat = smoothstep [threshold-:(tolerance+0.0000001), threshold+:(tolerance+0.0000001)] $ __luminance pat;
 luma threshold tolerance pat = pat*(__luma_a threshold tolerance pat)++(__luma_a threshold tolerance pat);
